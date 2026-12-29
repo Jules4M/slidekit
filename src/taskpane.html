@@ -6,7 +6,8 @@
   <title>Slidekit</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <script src="jszip.min.js"></script>
-  <script src="tools.js"></script>
+  <script src="tools.js?v=3"></script>
+  <script src="panel.js?v=3"></script>
   <style>
     :root { --fg:#1f1f1f; --muted:#666; --line:#e3e3e3; --accent:#e8781e; }
     * { box-sizing: border-box; }
@@ -30,14 +31,47 @@
     #status { position: fixed; left: 12px; right: 12px; bottom: 12px; padding: 8px 10px; border-radius: 6px; background: #1f1f1f; color: #fff; display: none; }
     #status.err { background: #b3261e; }
     .hint { color: var(--muted); font-size: 11px; }
-    .margins { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-    .margins label { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .margins label.all { grid-column: 1 / -1; justify-content: flex-start; font-weight: 600; }
-    .margins input { width: 64px; }
+    .btn.on { background: #1f1f1f; color: #fff; border-color: #1f1f1f; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .sticker { width: 100%; background: #FFEB3B; border-color: #E0C200; font-weight: 600; color: #1f1f1f; }
+    .pal { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 8px; }
+    .pal button { height: 20px; padding: 0; border: 1px solid rgba(0,0,0,.18); border-radius: 3px; cursor: pointer; }
+    .pal button:hover { outline: 2px solid var(--accent); }
     label.opt { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
   </style>
 </head>
 <body>
+  <h2>Feedback</h2>
+  <button class="btn sticker" id="sticker">+ Gelber Sticker</button>
+
+  <h2>Farbe</h2>
+  <div class="row" id="ctarget">
+    <button class="btn on" data-t="fill">Füllung</button>
+    <button class="btn" data-t="line">Linie</button>
+    <button class="btn" data-t="text">Schrift</button>
+  </div>
+  <div class="pal" id="theme"></div>
+  <div class="pal" id="std"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="cnone">Keine Füllung</button>
+    <label class="row">Eigene <input type="color" id="cown" value="#E8781E" /></label>
+  </div>
+
+  <h2>Schriftgröße</h2>
+  <div class="row">
+    <button class="btn" id="fdown" title="Kleiner">A−</button>
+    <input type="text" inputmode="decimal" id="fsize" placeholder="–" style="width:60px; padding:4px 6px; border:1px solid var(--line); border-radius:4px" />
+    <button class="btn" id="fup" title="Größer">A+</button>
+    <span class="hint">Zahl eintippen, Enter</span>
+  </div>
+
+  <h2>Rechtschreibprüfung</h2>
+  <div class="row">
+    <button class="btn" data-lang="de-DE">DE</button>
+    <button class="btn" data-lang="en-US">EN</button>
+    <span class="hint">Für die markierten Boxen</span>
+  </div>
+
   <h2>Textabstand</h2>
   <div class="row">
     <input type="number" id="margin" step="0.05" min="0" placeholder="–" style="width:90px" />
@@ -216,6 +250,7 @@ Office.onReady(() => {
   mIn.addEventListener("focus", () => (mFocus = true));
   mIn.addEventListener("blur", () => (mFocus = false));
   // Aktuellen Wert der Auswahl anzeigen
+  const showSelection = async () => { await showMargin(); await showSize(); };
   const showMargin = async () => {
     if (mFocus) return;
     try {
@@ -224,8 +259,65 @@ Office.onReady(() => {
       mIn.value = vals.every((x) => Math.abs(x - vals[0]) < 0.05) ? String(Math.round((vals[0] / Slidekit.CM) * 100) / 100) : "";
     } catch (e) { mIn.value = ""; }
   };
-  Office.context.document.addHandlerAsync(Office.EventType.DocumentSelectionChanged, showMargin);
-  showMargin();
+  Office.context.document.addHandlerAsync(Office.EventType.DocumentSelectionChanged, showSelection);
+
+  // ---------- Sticker, Farbe, Schriftgröße, Rechtschreibprüfung ----------
+  const el = (id) => document.getElementById(id);
+  const run = async (fn, msg) => {
+    try { await fn(); if (msg) toast(msg); } catch (e) { toast(e.message || String(e), true); }
+  };
+  el("sticker").onclick = () => run(Panel.addSticker);
+
+  let target = "fill";
+  document.querySelectorAll("#ctarget button").forEach((b) => (b.onclick = () => {
+    target = b.dataset.t;
+    document.querySelectorAll("#ctarget button").forEach((x) => x.classList.toggle("on", x === b));
+    el("cnone").style.display = target === "text" ? "none" : "";
+    el("cnone").textContent = target === "line" ? "Keine Linie" : "Keine Füllung";
+  }));
+  const swatches = (box, colors) => {
+    box.innerHTML = "";
+    colors.forEach((c) => {
+      const b = document.createElement("button");
+      b.style.background = c; b.title = c; b.setAttribute("aria-label", "Farbe " + c);
+      b.onclick = () => run(() => Panel.setColor(target, c));
+      box.appendChild(b);
+    });
+  };
+  const showTheme = (base) => {
+    const sh = base.map(Panel.shades);
+    swatches(el("theme"), [...base, ...[0, 1, 2, 3, 4].flatMap((i) => sh.map((x) => x[i]))]);
+  };
+  swatches(el("std"), ["#C00000","#FF0000","#FFC000","#FFFF00","#92D050","#00B050","#00B0F0","#0070C0","#002060","#7030A0"]);
+  Panel.themeColors().then(showTheme).catch(() => {
+    showTheme(["#FFFFFF","#000000","#E7E6E6","#44546A","#4472C4","#ED7D31","#A5A5A5","#FFC000","#5B9BD5","#70AD47"]);
+    toast("Designfarben nicht lesbar, zeige Office-Standardfarben", true);
+  });
+  el("cnone").onclick = () => run(() => Panel.setColor(target, null));
+  el("cown").onchange = () => run(() => Panel.setColor(target, el("cown").value.toUpperCase()));
+
+  const fs = el("fsize");
+  async function showSize() {
+    if (document.activeElement === fs) return;
+    try { const v = await Panel.getFontSize(); fs.value = v ? String(v).replace(".", ",") : ""; } catch (e) { fs.value = ""; }
+  }
+  fs.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const v = parseFloat(fs.value.replace(",", "."));
+    if (!(v >= 1 && v <= 400)) return toast("Bitte eine Größe zwischen 1 und 400 eintippen.", true);
+    fs.blur();
+    run(() => Panel.setFontSize(v), `Schriftgröße ${fs.value}`);
+  });
+  el("fup").onclick = () => run(async () => { await Panel.setFontSize({ step: 1 }); await showSize(); });
+  el("fdown").onclick = () => run(async () => { await Panel.setFontSize({ step: -1 }); await showSize(); });
+
+  const langBtns = [...document.querySelectorAll("[data-lang]")];
+  langBtns.forEach((b) => (b.onclick = async () => {
+    langBtns.forEach((x) => (x.disabled = true));   // kein Doppelklick während des Ersetzens
+    await run(() => Panel.setProofing(b.dataset.lang), `Prüfung auf ${b.textContent} gestellt`);
+    langBtns.forEach((x) => (x.disabled = false));
+  }));
+  showSelection();
 
   const keep = document.getElementById("keepFmt");
   keep.checked = localStorage.getItem("slidekit.keepFmt") === "1";
