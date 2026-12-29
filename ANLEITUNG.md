@@ -7,9 +7,8 @@ Eigener Ribbon-Tab **„Slidekit“** mit:
 | Ausrichten | Links · Zentriert · Rechts · Oben · Mittig · Unten |
 | Verteilen | Horizontal · Vertikal · **Tauschen** (2 Formen tauschen die Position) |
 | Größe | Gleiche Breite · Gleiche Höhe · Beides (Vorbild ist die **zuerst** angeklickte Form) |
-| Textabstand | Rand 0 · Standard · Einstellen… (alle Ränder oder links/rechts/oben/unten einzeln, in cm) |
 | Andocken | Horizontal (lückenlos nebeneinander) · Vertikal (lückenlos untereinander) |
-| Bibliothek | Seitenbereich mit Standardfolien, Andock-Abstand (in cm) und allen Werkzeugen |
+| Seitenbereich | Textabstand, Standardfolien, Andock-Abstand (in cm) und allen Werkzeugen |
 
 ---
 
@@ -34,11 +33,9 @@ Das Add-in selbst liegt unter https://jules4m.github.io/slidekit/ (GitHub Pages 
 - **Tauschen:** genau 2 Formen markieren.
 - **Andocken:** Die linke bzw. oberste Form bleibt stehen, die anderen rücken direkt daneben bzw. darunter.
   Den Abstand stellst du im Seitenbereich ein (Standard 0 cm).
-- **Text-Innenabstand:** Textboxen oder Formen markieren.
-  **Rand 0** setzt alle Ränder auf 0, **Standard** stellt den PowerPoint-Standard wieder her (links/rechts 0,25 cm, oben/unten 0,13 cm).
-  **Einstellen…** öffnet den Seitenbereich: Bei „Alle Ränder“ einen Wert eintragen, oder links, rechts, oben und unten einzeln, dann **Übernehmen**.
-  Leere Felder bleiben unverändert. **Aus Auswahl lesen** übernimmt die Werte einer markierten Box, so lässt sich ein Abstand auf andere Boxen übertragen.
-- **Standardfolien:** Den Seitenbereich öffnen (Button „Folien & Einstellungen“), dann über **+ Datei** deine Vorlagen-.pptx wählen.
+- **Textabstand:** Seitenbereich öffnen (Button **„Seitenbereich“**), Boxen markieren, oben im Feld den Wert in cm eintippen und Enter drücken, oder mit den Pfeilen ändern.
+  Der Abstand gilt nur für die markierten Boxen, an allen vier Rändern. Das Feld zeigt den aktuellen Wert der markierten Box.
+- **Standardfolien:** Den Seitenbereich öffnen (Button „Seitenbereich“), dann über **+ Datei** deine Vorlagen-.pptx wählen.
   Die Datei bleibt gespeichert. Klickst du auf eine Folie in der Liste, wird sie nach der aktuellen Folie eingefügt.
   Normalerweise übernimmt die Folie das Design der Präsentation. Mit dem Haken „Quellformatierung beibehalten“ behält sie ihr eigenes Design.
 

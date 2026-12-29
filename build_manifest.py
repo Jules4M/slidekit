@@ -28,11 +28,6 @@ GROUPS = [
         ("sameHeight", "Höhe", "Gleiche Höhe", "Alle Formen bekommen die Höhe der zuerst markierten Form."),
         ("sameSize", "Beides", "Gleiche Breite und Höhe", "Alle Formen bekommen Breite und Höhe der zuerst markierten Form."),
     ]),
-    ("grpMargin", "Textabstand", [
-        ("marginZero", "Rand 0", "Innenabstand 0", "Setzt den Text-Innenabstand aller markierten Formen an allen Rändern auf 0."),
-        ("marginDefault", "Standard", "Innenabstand Standard", "Setzt den PowerPoint-Standard: links/rechts 0,25 cm, oben/unten 0,13 cm."),
-        ("textMargin", "Einstellen…", "Innenabstand einstellen", "Öffnet den Seitenbereich: Abstand für alle Ränder oder links, rechts, oben, unten einzeln in cm."),
-    ]),
     ("grpDock", "Andocken", [
         ("dockH", "Horizontal", "Horizontal andocken", "Reiht die Formen von links nach rechts lückenlos aneinander (Abstand im Seitenbereich einstellbar)."),
         ("dockV", "Vertikal", "Vertikal andocken", "Stapelt die Formen von oben nach unten lückenlos (Abstand im Seitenbereich einstellbar)."),
@@ -83,10 +78,10 @@ for gid, glabel, ctrls in GROUPS:
 
 # Bibliothek / Seitenbereich
 strings_s += ['<bt:String id="grpLib.Label" DefaultValue="Bibliothek"/>',
-              '<bt:String id="library.Label" DefaultValue="Folien &amp; Einstellungen"/>',
+              '<bt:String id="library.Label" DefaultValue="Seitenbereich"/>',
               '<bt:String id="library.Title" DefaultValue="Slidekit-Seitenbereich"/>',
               '<bt:String id="tab.Label" DefaultValue="Slidekit"/>']
-strings_l.append('<bt:String id="library.Tip" DefaultValue="Standardfolien einfügen, Andock-Abstand einstellen, alle Werkzeuge."/>')
+strings_l.append('<bt:String id="library.Tip" DefaultValue="Textabstand, Folien-Bibliothek, Andock-Abstand und alle Werkzeuge."/>')
 lib_icons = icon_res("library")
 groups_xml.append(f"""
             <Group id="grpLib">
@@ -115,7 +110,7 @@ manifest = f"""<?xml version="1.0" encoding="UTF-8"?>
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>{ADDIN_ID}</Id>
-  <Version>1.1.0.0</Version>
+  <Version>1.2.0.0</Version>
   <ProviderName>Slidekit</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Slidekit"/>

@@ -5,7 +5,7 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>6f1c2a7e-3b9d-4e51-9a0c-5d7e8f21b4c3</Id>
-  <Version>1.1.0.0</Version>
+  <Version>1.2.0.0</Version>
   <ProviderName>Slidekit</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Slidekit"/>
@@ -174,44 +174,6 @@
                 <Action xsi:type="ExecuteFunction"><FunctionName>sameSize</FunctionName></Action>
               </Control>
             </Group>
-            <Group id="grpMargin">
-              <Label resid="grpMargin.Label"/>
-              <Icon>
-<bt:Image size="16" resid="marginZero.16"/>
-<bt:Image size="32" resid="marginZero.32"/>
-<bt:Image size="80" resid="marginZero.80"/>
-              </Icon>
-              <Control xsi:type="Button" id="btn_marginZero">
-                <Label resid="marginZero.Label"/>
-                <Supertip><Title resid="marginZero.Title"/><Description resid="marginZero.Tip"/></Supertip>
-                <Icon>
-<bt:Image size="16" resid="marginZero.16"/>
-<bt:Image size="32" resid="marginZero.32"/>
-<bt:Image size="80" resid="marginZero.80"/>
-                </Icon>
-                <Action xsi:type="ExecuteFunction"><FunctionName>marginZero</FunctionName></Action>
-              </Control>
-              <Control xsi:type="Button" id="btn_marginDefault">
-                <Label resid="marginDefault.Label"/>
-                <Supertip><Title resid="marginDefault.Title"/><Description resid="marginDefault.Tip"/></Supertip>
-                <Icon>
-<bt:Image size="16" resid="marginDefault.16"/>
-<bt:Image size="32" resid="marginDefault.32"/>
-<bt:Image size="80" resid="marginDefault.80"/>
-                </Icon>
-                <Action xsi:type="ExecuteFunction"><FunctionName>marginDefault</FunctionName></Action>
-              </Control>
-              <Control xsi:type="Button" id="btn_textMargin">
-                <Label resid="textMargin.Label"/>
-                <Supertip><Title resid="textMargin.Title"/><Description resid="textMargin.Tip"/></Supertip>
-                <Icon>
-<bt:Image size="16" resid="textMargin.16"/>
-<bt:Image size="32" resid="textMargin.32"/>
-<bt:Image size="80" resid="textMargin.80"/>
-                </Icon>
-                <Action xsi:type="ShowTaskpane"><TaskpaneId>SlidekitPane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>
-              </Control>
-            </Group>
             <Group id="grpDock">
               <Label resid="grpDock.Label"/>
               <Icon>
@@ -305,15 +267,6 @@
         <bt:Image id="sameSize.16" DefaultValue="https://jules4m.github.io/slidekit/assets/sameSize-16.png"/>
         <bt:Image id="sameSize.32" DefaultValue="https://jules4m.github.io/slidekit/assets/sameSize-32.png"/>
         <bt:Image id="sameSize.80" DefaultValue="https://jules4m.github.io/slidekit/assets/sameSize-80.png"/>
-        <bt:Image id="marginZero.16" DefaultValue="https://jules4m.github.io/slidekit/assets/marginZero-16.png"/>
-        <bt:Image id="marginZero.32" DefaultValue="https://jules4m.github.io/slidekit/assets/marginZero-32.png"/>
-        <bt:Image id="marginZero.80" DefaultValue="https://jules4m.github.io/slidekit/assets/marginZero-80.png"/>
-        <bt:Image id="marginDefault.16" DefaultValue="https://jules4m.github.io/slidekit/assets/marginDefault-16.png"/>
-        <bt:Image id="marginDefault.32" DefaultValue="https://jules4m.github.io/slidekit/assets/marginDefault-32.png"/>
-        <bt:Image id="marginDefault.80" DefaultValue="https://jules4m.github.io/slidekit/assets/marginDefault-80.png"/>
-        <bt:Image id="textMargin.16" DefaultValue="https://jules4m.github.io/slidekit/assets/textMargin-16.png"/>
-        <bt:Image id="textMargin.32" DefaultValue="https://jules4m.github.io/slidekit/assets/textMargin-32.png"/>
-        <bt:Image id="textMargin.80" DefaultValue="https://jules4m.github.io/slidekit/assets/textMargin-80.png"/>
         <bt:Image id="dockH.16" DefaultValue="https://jules4m.github.io/slidekit/assets/dockH-16.png"/>
         <bt:Image id="dockH.32" DefaultValue="https://jules4m.github.io/slidekit/assets/dockH-32.png"/>
         <bt:Image id="dockH.80" DefaultValue="https://jules4m.github.io/slidekit/assets/dockH-80.png"/>
@@ -359,20 +312,13 @@
         <bt:String id="sameHeight.Title" DefaultValue="Gleiche Höhe"/>
         <bt:String id="sameSize.Label" DefaultValue="Beides"/>
         <bt:String id="sameSize.Title" DefaultValue="Gleiche Breite und Höhe"/>
-        <bt:String id="grpMargin.Label" DefaultValue="Textabstand"/>
-        <bt:String id="marginZero.Label" DefaultValue="Rand 0"/>
-        <bt:String id="marginZero.Title" DefaultValue="Innenabstand 0"/>
-        <bt:String id="marginDefault.Label" DefaultValue="Standard"/>
-        <bt:String id="marginDefault.Title" DefaultValue="Innenabstand Standard"/>
-        <bt:String id="textMargin.Label" DefaultValue="Einstellen…"/>
-        <bt:String id="textMargin.Title" DefaultValue="Innenabstand einstellen"/>
         <bt:String id="grpDock.Label" DefaultValue="Andocken"/>
         <bt:String id="dockH.Label" DefaultValue="Horizontal"/>
         <bt:String id="dockH.Title" DefaultValue="Horizontal andocken"/>
         <bt:String id="dockV.Label" DefaultValue="Vertikal"/>
         <bt:String id="dockV.Title" DefaultValue="Vertikal andocken"/>
         <bt:String id="grpLib.Label" DefaultValue="Bibliothek"/>
-        <bt:String id="library.Label" DefaultValue="Folien &amp; Einstellungen"/>
+        <bt:String id="library.Label" DefaultValue="Seitenbereich"/>
         <bt:String id="library.Title" DefaultValue="Slidekit-Seitenbereich"/>
         <bt:String id="tab.Label" DefaultValue="Slidekit"/>
       </bt:ShortStrings>
@@ -389,12 +335,9 @@
         <bt:String id="sameWidth.Tip" DefaultValue="Alle Formen bekommen die Breite der zuerst markierten Form."/>
         <bt:String id="sameHeight.Tip" DefaultValue="Alle Formen bekommen die Höhe der zuerst markierten Form."/>
         <bt:String id="sameSize.Tip" DefaultValue="Alle Formen bekommen Breite und Höhe der zuerst markierten Form."/>
-        <bt:String id="marginZero.Tip" DefaultValue="Setzt den Text-Innenabstand aller markierten Formen an allen Rändern auf 0."/>
-        <bt:String id="marginDefault.Tip" DefaultValue="Setzt den PowerPoint-Standard: links/rechts 0,25 cm, oben/unten 0,13 cm."/>
-        <bt:String id="textMargin.Tip" DefaultValue="Öffnet den Seitenbereich: Abstand für alle Ränder oder links, rechts, oben, unten einzeln in cm."/>
         <bt:String id="dockH.Tip" DefaultValue="Reiht die Formen von links nach rechts lückenlos aneinander (Abstand im Seitenbereich einstellbar)."/>
         <bt:String id="dockV.Tip" DefaultValue="Stapelt die Formen von oben nach unten lückenlos (Abstand im Seitenbereich einstellbar)."/>
-        <bt:String id="library.Tip" DefaultValue="Standardfolien einfügen, Andock-Abstand einstellen, alle Werkzeuge."/>
+        <bt:String id="library.Tip" DefaultValue="Textabstand, Folien-Bibliothek, Andock-Abstand und alle Werkzeuge."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

@@ -144,9 +144,5 @@ const Slidekit = (() => {
     });
   }
 
-  actions.marginZero = () => setMargins({ leftMargin: 0, rightMargin: 0, topMargin: 0, bottomMargin: 0 });
-  // PowerPoint-Standard: links/rechts 0,25 cm, oben/unten 0,13 cm
-  actions.marginDefault = () => setMargins({ leftMargin: 7.2, rightMargin: 7.2, topMargin: 3.6, bottomMargin: 3.6 });
-
   return { actions, CM, setMargins, getMargins };
 })();
