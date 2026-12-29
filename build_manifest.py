@@ -28,6 +28,11 @@ GROUPS = [
         ("sameHeight", "Höhe", "Gleiche Höhe", "Alle Formen bekommen die Höhe der zuerst markierten Form."),
         ("sameSize", "Beides", "Gleiche Breite und Höhe", "Alle Formen bekommen Breite und Höhe der zuerst markierten Form."),
     ]),
+    ("grpMargin", "Textabstand", [
+        ("marginZero", "Rand 0", "Innenabstand 0", "Setzt den Text-Innenabstand aller markierten Formen an allen Rändern auf 0."),
+        ("marginDefault", "Standard", "Innenabstand Standard", "Setzt den PowerPoint-Standard: links/rechts 0,25 cm, oben/unten 0,13 cm."),
+        ("textMargin", "Einstellen…", "Innenabstand einstellen", "Öffnet den Seitenbereich: Abstand für alle Ränder oder links, rechts, oben, unten einzeln in cm."),
+    ]),
     ("grpDock", "Andocken", [
         ("dockH", "Horizontal", "Horizontal andocken", "Reiht die Formen von links nach rechts lückenlos aneinander (Abstand im Seitenbereich einstellbar)."),
         ("dockV", "Vertikal", "Vertikal andocken", "Stapelt die Formen von oben nach unten lückenlos (Abstand im Seitenbereich einstellbar)."),
@@ -49,6 +54,8 @@ def control(key, label, title, desc):
     strings_s.append(f'<bt:String id="{key}.Label" DefaultValue="{escape(label)}"/>')
     strings_s.append(f'<bt:String id="{key}.Title" DefaultValue="{escape(title)}"/>')
     strings_l.append(f'<bt:String id="{key}.Tip" DefaultValue="{escape(desc)}"/>')
+    action = (f'<Action xsi:type="ExecuteFunction"><FunctionName>{key}</FunctionName></Action>' if key != "textMargin" else
+              '<Action xsi:type="ShowTaskpane"><TaskpaneId>SlidekitPane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>')
     return f"""
               <Control xsi:type="Button" id="btn_{key}">
                 <Label resid="{key}.Label"/>
@@ -56,7 +63,7 @@ def control(key, label, title, desc):
                 <Icon>
 {icon_res(key)}
                 </Icon>
-                <Action xsi:type="ExecuteFunction"><FunctionName>{key}</FunctionName></Action>
+                {action}
               </Control>"""
 
 
@@ -108,7 +115,7 @@ manifest = f"""<?xml version="1.0" encoding="UTF-8"?>
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>{ADDIN_ID}</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>Slidekit</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Slidekit"/>

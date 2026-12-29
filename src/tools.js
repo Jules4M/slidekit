@@ -106,5 +106,47 @@ const Slidekit = (() => {
     }),
   };
 
-  return { actions, CM };
+  // ---------- Text-Innenabstand ----------
+  const SIDES = ["leftMargin", "rightMargin", "topMargin", "bottomMargin"];
+
+  // margins: { leftMargin: pt, ... } – nur gesetzte Seiten werden geändert
+  async function setMargins(margins) {
+    return PowerPoint.run(async (context) => {
+      const shapes = context.presentation.getSelectedShapes();
+      shapes.load("items/id");
+      await context.sync();
+      if (!shapes.items.length) throw new Error("Bitte mindestens eine Textbox/Form auswählen.");
+      let ok = 0;
+      for (const s of shapes.items) {
+        try {
+          const tf = s.textFrame;
+          SIDES.forEach((k) => { if (margins[k] != null) tf[k] = margins[k]; });
+          await context.sync();
+          ok++;
+        } catch (e) { /* Form ohne Text (z. B. Bild, Linie) überspringen */ }
+      }
+      if (!ok) throw new Error("Die Auswahl enthält keine Form mit Text.");
+      return ok;
+    });
+  }
+
+  // Liest den Innenabstand der ersten markierten Form (in pt)
+  async function getMargins() {
+    return PowerPoint.run(async (context) => {
+      const shapes = context.presentation.getSelectedShapes();
+      shapes.load("items/id");
+      await context.sync();
+      if (!shapes.items.length) throw new Error("Bitte eine Textbox/Form auswählen.");
+      const tf = shapes.items[0].textFrame;
+      tf.load(SIDES.join(","));
+      await context.sync();
+      const r = {}; SIDES.forEach((k) => (r[k] = tf[k])); return r;
+    });
+  }
+
+  actions.marginZero = () => setMargins({ leftMargin: 0, rightMargin: 0, topMargin: 0, bottomMargin: 0 });
+  // PowerPoint-Standard: links/rechts 0,25 cm, oben/unten 0,13 cm
+  actions.marginDefault = () => setMargins({ leftMargin: 7.2, rightMargin: 7.2, topMargin: 3.6, bottomMargin: 3.6 });
+
+  return { actions, CM, setMargins, getMargins };
 })();
