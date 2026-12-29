@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slidekit Commands</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="tools.js"></script>
+  <script>
+    Office.onReady(() => {
+      Object.entries(Slidekit.actions).forEach(([name, fn]) => {
+        Office.actions.associate(name, async (event) => {
+          try {
+            await fn();
+          } catch (e) {
+            console.warn("Slidekit:", e && e.message);
+          } finally {
+            event.completed();
+          }
+        });
+      });
+    });
+  </script>
+</head>
+<body></body>
+</html>

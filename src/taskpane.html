@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slidekit</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="jszip.min.js"></script>
+  <script src="tools.js"></script>
+  <style>
+    :root { --fg:#1f1f1f; --muted:#666; --line:#e3e3e3; --accent:#e8781e; }
+    * { box-sizing: border-box; }
+    body { font: 13px/1.4 -apple-system, "Segoe UI", sans-serif; color: var(--fg); margin: 0; padding: 12px; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    button.tool { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 2px; cursor: pointer; font-size: 10px; color: var(--muted); }
+    button.tool:hover { border-color: var(--accent); }
+    button.tool img { display: block; margin: 0 auto 3px; width: 24px; height: 24px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    input[type=number] { width: 70px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; }
+    select, .btn { padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; font: inherit; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    #slides { list-style: none; margin: 8px 0 0; padding: 0; max-height: 50vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+    #slides li { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    #slides li:last-child { border-bottom: 0; }
+    #slides li:hover { background: #fff6ee; }
+    #slides .n { color: var(--muted); width: 22px; text-align: right; flex: none; }
+    #slides .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #status { position: fixed; left: 12px; right: 12px; bottom: 12px; padding: 8px 10px; border-radius: 6px; background: #1f1f1f; color: #fff; display: none; }
+    #status.err { background: #b3261e; }
+    .hint { color: var(--muted); font-size: 11px; }
+    label.opt { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Ausrichten · Verteilen · Größe</h2>
+  <div class="grid" id="tools"></div>
+
+  <h2>Andocken</h2>
+  <div class="row">
+    <span>Abstand</span>
+    <input type="number" id="gap" step="0.05" min="0" /> <span>cm</span>
+  </div>
+  <p class="hint">Gilt für „Andocken horizontal/vertikal“. 0 = lückenlos.</p>
+
+  <h2>Folien-Bibliothek</h2>
+  <div class="row">
+    <select id="lib" style="flex:1"></select>
+    <button class="btn" id="add" title="Vorlagen-Datei (.pptx) hinzufügen">+ Datei</button>
+    <button class="btn" id="del" title="Datei aus Bibliothek entfernen">–</button>
+  </div>
+  <input type="file" id="file" accept=".pptx,.potx" multiple hidden />
+  <label class="opt"><input type="checkbox" id="keepFmt" /> Quellformatierung beibehalten</label>
+  <ul id="slides"></ul>
+  <p class="hint">Klick auf eine Folie fügt sie nach der aktuellen Folie ein.</p>
+
+  <div id="status"></div>
+
+<script>
+const TOOLS = [
+  ["alignLeft","Links"],["alignCenter","Mitte"],["alignRight","Rechts"],["swap","Tauschen"],
+  ["alignTop","Oben"],["alignMiddle","Mittig"],["alignBottom","Unten"],["distH","Vert. ↔"],
+  ["sameWidth","Breite"],["sameHeight","Höhe"],["sameSize","Beides"],["distV","Vert. ↕"],
+  ["dockH","Dock ↔"],["dockV","Dock ↕"],
+];
+
+function toast(msg, err) {
+  const el = document.getElementById("status");
+  el.textContent = msg; el.className = err ? "err" : ""; el.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => (el.style.display = "none"), err ? 4000 : 1500);
+}
+
+// ---------- IndexedDB-Speicher für Vorlagen-Dateien ----------
+const DB = {
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open("slidekit", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("files", { keyPath: "name" });
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const t = db.transaction("files", mode); const st = t.objectStore("files");
+      const req = fn(st); t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error);
+    });
+  },
+  all() { return this.tx("readonly", (s) => s.getAll()); },
+  put(v) { return this.tx("readwrite", (s) => s.put(v)); },
+  del(k) { return this.tx("readwrite", (s) => s.delete(k)); },
+};
+
+// ---------- PPTX lesen: Folien-IDs und Titel ----------
+function textOf(xml) {
+  return [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((m) => m[1]).join(" ")
+    .replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").trim();
+}
+async function parsePptx(buf) {
+  const zip = await JSZip.loadAsync(buf);
+  const pres = await zip.file("ppt/presentation.xml").async("string");
+  const rels = await zip.file("ppt/_rels/presentation.xml.rels").async("string");
+  const relMap = {};
+  for (const m of rels.matchAll(/<Relationship\b[^>]*>/g)) {
+    const id = /Id="([^"]+)"/.exec(m[0]); const tg = /Target="([^"]+)"/.exec(m[0]);
+    if (id && tg) relMap[id[1]] = tg[1];
+  }
+  const slides = [];
+  let i = 0;
+  for (const m of pres.matchAll(/<p:sldId\b[^>]*>/g)) {
+    i++;
+    const id = /\bid="(\d+)"/.exec(m[0])[1];
+    const rid = /r:id="([^"]+)"/.exec(m[0])[1];
+    let target = relMap[rid] || ""; target = target.replace(/^\/?ppt\//, "").replace(/^\.\//, "");
+    let title = "";
+    const f = zip.file("ppt/" + target);
+    if (f) {
+      const xml = await f.async("string");
+      const sps = xml.match(/<p:sp\b[\s\S]*?<\/p:sp>/g) || [];
+      const tsp = sps.find((s) => /<p:ph\b[^>]*type="(title|ctrTitle)"/.test(s));
+      title = textOf(tsp || "") || sps.map(textOf).find((t) => t) || "";
+    }
+    slides.push({ id, index: i, title: title || "(ohne Titel)" });
+  }
+  return slides;
+}
+function toBase64(buf) {
+  const bytes = new Uint8Array(buf); let s = ""; const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+
+let files = [];
+async function refreshLib(selectName) {
+  files = (await DB.all()).sort((a, b) => a.name.localeCompare(b.name));
+  const sel = document.getElementById("lib");
+  sel.innerHTML = files.length ? files.map((f) => `<option>${f.name.replace(/</g,"&lt;")}</option>`).join("")
+                               : "<option value=''>– noch keine Vorlagen –</option>";
+  if (selectName) sel.value = selectName;
+  renderSlides();
+}
+function renderSlides() {
+  const f = files.find((x) => x.name === document.getElementById("lib").value);
+  const ul = document.getElementById("slides");
+  ul.innerHTML = "";
+  if (!f) return;
+  f.slides.forEach((s) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="n">${s.index}</span><span class="t"></span>`;
+    li.querySelector(".t").textContent = s.title;
+    li.title = s.title;
+    li.onclick = () => insertSlide(f, s);
+    ul.appendChild(li);
+  });
+}
+async function insertSlide(f, s) {
+  try {
+    await PowerPoint.run(async (context) => {
+      const sel = context.presentation.getSelectedSlides();
+      sel.load("items/id");
+      await context.sync();
+      const opts = {
+        formatting: document.getElementById("keepFmt").checked ? "KeepSourceFormatting" : "UseDestinationTheme",
+        sourceSlideIds: [s.id + "#"],
+      };
+      if (sel.items.length) opts.targetSlideId = sel.items[sel.items.length - 1].id;
+      context.presentation.insertSlidesFromBase64(f.base64, opts);
+      await context.sync();
+    });
+    toast("Folie eingefügt");
+  } catch (e) { toast(e.message || String(e), true); }
+}
+
+Office.onReady(() => {
+  const grid = document.getElementById("tools");
+  TOOLS.forEach(([key, label]) => {
+    const b = document.createElement("button");
+    b.className = "tool"; b.title = label;
+    b.innerHTML = `<img src="../assets/${key}-32.png" alt="">${label}`;
+    b.onclick = async () => {
+      try { await Slidekit.actions[key](); } catch (e) { toast(e.message || String(e), true); }
+    };
+    grid.appendChild(b);
+  });
+
+  const gap = document.getElementById("gap");
+  gap.value = localStorage.getItem("slidekit.gapCm") || "0";
+  gap.oninput = () => localStorage.setItem("slidekit.gapCm", gap.value || "0");
+
+  const keep = document.getElementById("keepFmt");
+  keep.checked = localStorage.getItem("slidekit.keepFmt") === "1";
+  keep.onchange = () => localStorage.setItem("slidekit.keepFmt", keep.checked ? "1" : "0");
+
+  document.getElementById("add").onclick = () => document.getElementById("file").click();
+  document.getElementById("file").onchange = async (ev) => {
+    let last;
+    for (const file of ev.target.files) {
+      try {
+        const buf = await file.arrayBuffer();
+        const slides = await parsePptx(buf);
+        await DB.put({ name: file.name, base64: toBase64(buf), slides });
+        last = file.name;
+      } catch (e) { toast(`${file.name}: ${e.message}`, true); }
+    }
+    ev.target.value = "";
+    if (last) { await refreshLib(last); toast("Vorlage hinzugefügt"); }
+  };
+  document.getElementById("del").onclick = async () => {
+    const n = document.getElementById("lib").value;
+    if (n && confirm(`„${n}“ aus der Bibliothek entfernen?`)) { await DB.del(n); await refreshLib(); }
+  };
+  document.getElementById("lib").onchange = renderSlides;
+  refreshLib().catch((e) => toast("Bibliothek: " + e.message, true));
+});
+</script>
+</body>
+</html>

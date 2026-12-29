@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>6f1c2a7e-3b9d-4e51-9a0c-5d7e8f21b4c3</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Slidekit</ProviderName>
+  <DefaultLocale>de-DE</DefaultLocale>
+  <DisplayName DefaultValue="Slidekit"/>
+  <Description DefaultValue="Ausrichten, Verteilen, Größe angleichen, Andocken und Folien-Bibliothek für PowerPoint."/>
+  <IconUrl DefaultValue="https://jules4m.github.io/slidekit/assets/logo-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://jules4m.github.io/slidekit/assets/logo-64.png"/>
+  <SupportUrl DefaultValue="https://jules4m.github.io/slidekit/"/>
+  <AppDomains>
+    <AppDomain>https://jules4m.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://jules4m.github.io/slidekit/src/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="SlidekitTab">
+            <Group id="grpAlign">
+              <Label resid="grpAlign.Label"/>
+              <Icon>
+<bt:Image size="16" resid="alignLeft.16"/>
+<bt:Image size="32" resid="alignLeft.32"/>
+<bt:Image size="80" resid="alignLeft.80"/>
+              </Icon>
+              <Control xsi:type="Button" id="btn_alignLeft">
+                <Label resid="alignLeft.Label"/>
+                <Supertip><Title resid="alignLeft.Title"/><Description resid="alignLeft.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="alignLeft.16"/>
+<bt:Image size="32" resid="alignLeft.32"/>
+<bt:Image size="80" resid="alignLeft.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>alignLeft</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_alignCenter">
+                <Label resid="alignCenter.Label"/>
+                <Supertip><Title resid="alignCenter.Title"/><Description resid="alignCenter.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="alignCenter.16"/>
+<bt:Image size="32" resid="alignCenter.32"/>
+<bt:Image size="80" resid="alignCenter.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>alignCenter</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_alignRight">
+                <Label resid="alignRight.Label"/>
+                <Supertip><Title resid="alignRight.Title"/><Description resid="alignRight.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="alignRight.16"/>
+<bt:Image size="32" resid="alignRight.32"/>
+<bt:Image size="80" resid="alignRight.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>alignRight</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_alignTop">
+                <Label resid="alignTop.Label"/>
+                <Supertip><Title resid="alignTop.Title"/><Description resid="alignTop.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="alignTop.16"/>
+<bt:Image size="32" resid="alignTop.32"/>
+<bt:Image size="80" resid="alignTop.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>alignTop</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_alignMiddle">
+                <Label resid="alignMiddle.Label"/>
+                <Supertip><Title resid="alignMiddle.Title"/><Description resid="alignMiddle.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="alignMiddle.16"/>
+<bt:Image size="32" resid="alignMiddle.32"/>
+<bt:Image size="80" resid="alignMiddle.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>alignMiddle</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_alignBottom">
+                <Label resid="alignBottom.Label"/>
+                <Supertip><Title resid="alignBottom.Title"/><Description resid="alignBottom.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="alignBottom.16"/>
+<bt:Image size="32" resid="alignBottom.32"/>
+<bt:Image size="80" resid="alignBottom.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>alignBottom</FunctionName></Action>
+              </Control>
+            </Group>
+            <Group id="grpDist">
+              <Label resid="grpDist.Label"/>
+              <Icon>
+<bt:Image size="16" resid="distH.16"/>
+<bt:Image size="32" resid="distH.32"/>
+<bt:Image size="80" resid="distH.80"/>
+              </Icon>
+              <Control xsi:type="Button" id="btn_distH">
+                <Label resid="distH.Label"/>
+                <Supertip><Title resid="distH.Title"/><Description resid="distH.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="distH.16"/>
+<bt:Image size="32" resid="distH.32"/>
+<bt:Image size="80" resid="distH.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>distH</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_distV">
+                <Label resid="distV.Label"/>
+                <Supertip><Title resid="distV.Title"/><Description resid="distV.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="distV.16"/>
+<bt:Image size="32" resid="distV.32"/>
+<bt:Image size="80" resid="distV.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>distV</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_swap">
+                <Label resid="swap.Label"/>
+                <Supertip><Title resid="swap.Title"/><Description resid="swap.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="swap.16"/>
+<bt:Image size="32" resid="swap.32"/>
+<bt:Image size="80" resid="swap.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>swap</FunctionName></Action>
+              </Control>
+            </Group>
+            <Group id="grpSize">
+              <Label resid="grpSize.Label"/>
+              <Icon>
+<bt:Image size="16" resid="sameWidth.16"/>
+<bt:Image size="32" resid="sameWidth.32"/>
+<bt:Image size="80" resid="sameWidth.80"/>
+              </Icon>
+              <Control xsi:type="Button" id="btn_sameWidth">
+                <Label resid="sameWidth.Label"/>
+                <Supertip><Title resid="sameWidth.Title"/><Description resid="sameWidth.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="sameWidth.16"/>
+<bt:Image size="32" resid="sameWidth.32"/>
+<bt:Image size="80" resid="sameWidth.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>sameWidth</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_sameHeight">
+                <Label resid="sameHeight.Label"/>
+                <Supertip><Title resid="sameHeight.Title"/><Description resid="sameHeight.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="sameHeight.16"/>
+<bt:Image size="32" resid="sameHeight.32"/>
+<bt:Image size="80" resid="sameHeight.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>sameHeight</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_sameSize">
+                <Label resid="sameSize.Label"/>
+                <Supertip><Title resid="sameSize.Title"/><Description resid="sameSize.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="sameSize.16"/>
+<bt:Image size="32" resid="sameSize.32"/>
+<bt:Image size="80" resid="sameSize.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>sameSize</FunctionName></Action>
+              </Control>
+            </Group>
+            <Group id="grpDock">
+              <Label resid="grpDock.Label"/>
+              <Icon>
+<bt:Image size="16" resid="dockH.16"/>
+<bt:Image size="32" resid="dockH.32"/>
+<bt:Image size="80" resid="dockH.80"/>
+              </Icon>
+              <Control xsi:type="Button" id="btn_dockH">
+                <Label resid="dockH.Label"/>
+                <Supertip><Title resid="dockH.Title"/><Description resid="dockH.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="dockH.16"/>
+<bt:Image size="32" resid="dockH.32"/>
+<bt:Image size="80" resid="dockH.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>dockH</FunctionName></Action>
+              </Control>
+              <Control xsi:type="Button" id="btn_dockV">
+                <Label resid="dockV.Label"/>
+                <Supertip><Title resid="dockV.Title"/><Description resid="dockV.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="dockV.16"/>
+<bt:Image size="32" resid="dockV.32"/>
+<bt:Image size="80" resid="dockV.80"/>
+                </Icon>
+                <Action xsi:type="ExecuteFunction"><FunctionName>dockV</FunctionName></Action>
+              </Control>
+            </Group>
+            <Group id="grpLib">
+              <Label resid="grpLib.Label"/>
+              <Icon>
+<bt:Image size="16" resid="library.16"/>
+<bt:Image size="32" resid="library.32"/>
+<bt:Image size="80" resid="library.80"/>
+              </Icon>
+              <Control xsi:type="Button" id="btn_library">
+                <Label resid="library.Label"/>
+                <Supertip><Title resid="library.Title"/><Description resid="library.Tip"/></Supertip>
+                <Icon>
+<bt:Image size="16" resid="library.16"/>
+<bt:Image size="32" resid="library.32"/>
+<bt:Image size="80" resid="library.80"/>
+                </Icon>
+                <Action xsi:type="ShowTaskpane">
+                  <TaskpaneId>SlidekitPane</TaskpaneId>
+                  <SourceLocation resid="Taskpane.Url"/>
+                </Action>
+              </Control>
+            </Group>
+              <Label resid="tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+                <bt:Image id="alignLeft.16" DefaultValue="https://jules4m.github.io/slidekit/assets/alignLeft-16.png"/>
+        <bt:Image id="alignLeft.32" DefaultValue="https://jules4m.github.io/slidekit/assets/alignLeft-32.png"/>
+        <bt:Image id="alignLeft.80" DefaultValue="https://jules4m.github.io/slidekit/assets/alignLeft-80.png"/>
+        <bt:Image id="alignCenter.16" DefaultValue="https://jules4m.github.io/slidekit/assets/alignCenter-16.png"/>
+        <bt:Image id="alignCenter.32" DefaultValue="https://jules4m.github.io/slidekit/assets/alignCenter-32.png"/>
+        <bt:Image id="alignCenter.80" DefaultValue="https://jules4m.github.io/slidekit/assets/alignCenter-80.png"/>
+        <bt:Image id="alignRight.16" DefaultValue="https://jules4m.github.io/slidekit/assets/alignRight-16.png"/>
+        <bt:Image id="alignRight.32" DefaultValue="https://jules4m.github.io/slidekit/assets/alignRight-32.png"/>
+        <bt:Image id="alignRight.80" DefaultValue="https://jules4m.github.io/slidekit/assets/alignRight-80.png"/>
+        <bt:Image id="alignTop.16" DefaultValue="https://jules4m.github.io/slidekit/assets/alignTop-16.png"/>
+        <bt:Image id="alignTop.32" DefaultValue="https://jules4m.github.io/slidekit/assets/alignTop-32.png"/>
+        <bt:Image id="alignTop.80" DefaultValue="https://jules4m.github.io/slidekit/assets/alignTop-80.png"/>
+        <bt:Image id="alignMiddle.16" DefaultValue="https://jules4m.github.io/slidekit/assets/alignMiddle-16.png"/>
+        <bt:Image id="alignMiddle.32" DefaultValue="https://jules4m.github.io/slidekit/assets/alignMiddle-32.png"/>
+        <bt:Image id="alignMiddle.80" DefaultValue="https://jules4m.github.io/slidekit/assets/alignMiddle-80.png"/>
+        <bt:Image id="alignBottom.16" DefaultValue="https://jules4m.github.io/slidekit/assets/alignBottom-16.png"/>
+        <bt:Image id="alignBottom.32" DefaultValue="https://jules4m.github.io/slidekit/assets/alignBottom-32.png"/>
+        <bt:Image id="alignBottom.80" DefaultValue="https://jules4m.github.io/slidekit/assets/alignBottom-80.png"/>
+        <bt:Image id="distH.16" DefaultValue="https://jules4m.github.io/slidekit/assets/distH-16.png"/>
+        <bt:Image id="distH.32" DefaultValue="https://jules4m.github.io/slidekit/assets/distH-32.png"/>
+        <bt:Image id="distH.80" DefaultValue="https://jules4m.github.io/slidekit/assets/distH-80.png"/>
+        <bt:Image id="distV.16" DefaultValue="https://jules4m.github.io/slidekit/assets/distV-16.png"/>
+        <bt:Image id="distV.32" DefaultValue="https://jules4m.github.io/slidekit/assets/distV-32.png"/>
+        <bt:Image id="distV.80" DefaultValue="https://jules4m.github.io/slidekit/assets/distV-80.png"/>
+        <bt:Image id="swap.16" DefaultValue="https://jules4m.github.io/slidekit/assets/swap-16.png"/>
+        <bt:Image id="swap.32" DefaultValue="https://jules4m.github.io/slidekit/assets/swap-32.png"/>
+        <bt:Image id="swap.80" DefaultValue="https://jules4m.github.io/slidekit/assets/swap-80.png"/>
+        <bt:Image id="sameWidth.16" DefaultValue="https://jules4m.github.io/slidekit/assets/sameWidth-16.png"/>
+        <bt:Image id="sameWidth.32" DefaultValue="https://jules4m.github.io/slidekit/assets/sameWidth-32.png"/>
+        <bt:Image id="sameWidth.80" DefaultValue="https://jules4m.github.io/slidekit/assets/sameWidth-80.png"/>
+        <bt:Image id="sameHeight.16" DefaultValue="https://jules4m.github.io/slidekit/assets/sameHeight-16.png"/>
+        <bt:Image id="sameHeight.32" DefaultValue="https://jules4m.github.io/slidekit/assets/sameHeight-32.png"/>
+        <bt:Image id="sameHeight.80" DefaultValue="https://jules4m.github.io/slidekit/assets/sameHeight-80.png"/>
+        <bt:Image id="sameSize.16" DefaultValue="https://jules4m.github.io/slidekit/assets/sameSize-16.png"/>
+        <bt:Image id="sameSize.32" DefaultValue="https://jules4m.github.io/slidekit/assets/sameSize-32.png"/>
+        <bt:Image id="sameSize.80" DefaultValue="https://jules4m.github.io/slidekit/assets/sameSize-80.png"/>
+        <bt:Image id="dockH.16" DefaultValue="https://jules4m.github.io/slidekit/assets/dockH-16.png"/>
+        <bt:Image id="dockH.32" DefaultValue="https://jules4m.github.io/slidekit/assets/dockH-32.png"/>
+        <bt:Image id="dockH.80" DefaultValue="https://jules4m.github.io/slidekit/assets/dockH-80.png"/>
+        <bt:Image id="dockV.16" DefaultValue="https://jules4m.github.io/slidekit/assets/dockV-16.png"/>
+        <bt:Image id="dockV.32" DefaultValue="https://jules4m.github.io/slidekit/assets/dockV-32.png"/>
+        <bt:Image id="dockV.80" DefaultValue="https://jules4m.github.io/slidekit/assets/dockV-80.png"/>
+        <bt:Image id="library.16" DefaultValue="https://jules4m.github.io/slidekit/assets/library-16.png"/>
+        <bt:Image id="library.32" DefaultValue="https://jules4m.github.io/slidekit/assets/library-32.png"/>
+        <bt:Image id="library.80" DefaultValue="https://jules4m.github.io/slidekit/assets/library-80.png"/>
+        <bt:Image id="logo.16" DefaultValue="https://jules4m.github.io/slidekit/assets/logo-16.png"/>
+        <bt:Image id="logo.32" DefaultValue="https://jules4m.github.io/slidekit/assets/logo-32.png"/>
+        <bt:Image id="logo.80" DefaultValue="https://jules4m.github.io/slidekit/assets/logo-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://jules4m.github.io/slidekit/src/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://jules4m.github.io/slidekit/src/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+                <bt:String id="grpAlign.Label" DefaultValue="Ausrichten"/>
+        <bt:String id="alignLeft.Label" DefaultValue="Links"/>
+        <bt:String id="alignLeft.Title" DefaultValue="Links ausrichten"/>
+        <bt:String id="alignCenter.Label" DefaultValue="Zentriert"/>
+        <bt:String id="alignCenter.Title" DefaultValue="Horizontal zentrieren"/>
+        <bt:String id="alignRight.Label" DefaultValue="Rechts"/>
+        <bt:String id="alignRight.Title" DefaultValue="Rechts ausrichten"/>
+        <bt:String id="alignTop.Label" DefaultValue="Oben"/>
+        <bt:String id="alignTop.Title" DefaultValue="Oben ausrichten"/>
+        <bt:String id="alignMiddle.Label" DefaultValue="Mittig"/>
+        <bt:String id="alignMiddle.Title" DefaultValue="Vertikal zentrieren"/>
+        <bt:String id="alignBottom.Label" DefaultValue="Unten"/>
+        <bt:String id="alignBottom.Title" DefaultValue="Unten ausrichten"/>
+        <bt:String id="grpDist.Label" DefaultValue="Verteilen"/>
+        <bt:String id="distH.Label" DefaultValue="Horizontal"/>
+        <bt:String id="distH.Title" DefaultValue="Horizontal verteilen"/>
+        <bt:String id="distV.Label" DefaultValue="Vertikal"/>
+        <bt:String id="distV.Title" DefaultValue="Vertikal verteilen"/>
+        <bt:String id="swap.Label" DefaultValue="Tauschen"/>
+        <bt:String id="swap.Title" DefaultValue="Position tauschen"/>
+        <bt:String id="grpSize.Label" DefaultValue="Größe"/>
+        <bt:String id="sameWidth.Label" DefaultValue="Breite"/>
+        <bt:String id="sameWidth.Title" DefaultValue="Gleiche Breite"/>
+        <bt:String id="sameHeight.Label" DefaultValue="Höhe"/>
+        <bt:String id="sameHeight.Title" DefaultValue="Gleiche Höhe"/>
+        <bt:String id="sameSize.Label" DefaultValue="Beides"/>
+        <bt:String id="sameSize.Title" DefaultValue="Gleiche Breite und Höhe"/>
+        <bt:String id="grpDock.Label" DefaultValue="Andocken"/>
+        <bt:String id="dockH.Label" DefaultValue="Horizontal"/>
+        <bt:String id="dockH.Title" DefaultValue="Horizontal andocken"/>
+        <bt:String id="dockV.Label" DefaultValue="Vertikal"/>
+        <bt:String id="dockV.Title" DefaultValue="Vertikal andocken"/>
+        <bt:String id="grpLib.Label" DefaultValue="Bibliothek"/>
+        <bt:String id="library.Label" DefaultValue="Folien &amp; Einstellungen"/>
+        <bt:String id="library.Title" DefaultValue="Slidekit-Seitenbereich"/>
+        <bt:String id="tab.Label" DefaultValue="Slidekit"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+                <bt:String id="alignLeft.Tip" DefaultValue="Richtet alle markierten Formen an der linken Kante aus."/>
+        <bt:String id="alignCenter.Tip" DefaultValue="Richtet die Formen an ihrer gemeinsamen senkrechten Mitte aus."/>
+        <bt:String id="alignRight.Tip" DefaultValue="Richtet alle markierten Formen an der rechten Kante aus."/>
+        <bt:String id="alignTop.Tip" DefaultValue="Richtet alle markierten Formen an der oberen Kante aus."/>
+        <bt:String id="alignMiddle.Tip" DefaultValue="Richtet die Formen an ihrer gemeinsamen waagerechten Mitte aus."/>
+        <bt:String id="alignBottom.Tip" DefaultValue="Richtet alle markierten Formen an der unteren Kante aus."/>
+        <bt:String id="distH.Tip" DefaultValue="Gleiche Abstände zwischen den Formen, von links nach rechts (ab 3 Formen)."/>
+        <bt:String id="distV.Tip" DefaultValue="Gleiche Abstände zwischen den Formen, von oben nach unten (ab 3 Formen)."/>
+        <bt:String id="swap.Tip" DefaultValue="Zwei markierte Formen tauschen ihre Position."/>
+        <bt:String id="sameWidth.Tip" DefaultValue="Alle Formen bekommen die Breite der zuerst markierten Form."/>
+        <bt:String id="sameHeight.Tip" DefaultValue="Alle Formen bekommen die Höhe der zuerst markierten Form."/>
+        <bt:String id="sameSize.Tip" DefaultValue="Alle Formen bekommen Breite und Höhe der zuerst markierten Form."/>
+        <bt:String id="dockH.Tip" DefaultValue="Reiht die Formen von links nach rechts lückenlos aneinander (Abstand im Seitenbereich einstellbar)."/>
+        <bt:String id="dockV.Tip" DefaultValue="Stapelt die Formen von oben nach unten lückenlos (Abstand im Seitenbereich einstellbar)."/>
+        <bt:String id="library.Tip" DefaultValue="Standardfolien einfügen, Andock-Abstand einstellen, alle Werkzeuge."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
